@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="petalo" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#DE86A7" />
+      <stop offset="0.55" stop-color="#EFA7C0" />
+      <stop offset="1" stop-color="#F8D7E3" />
+    </linearGradient>
+    <linearGradient id="morado" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#635494" />
+      <stop offset="1" stop-color="#9682CC" />
+    </linearGradient>
+    <linearGradient id="rosa" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#DE86A7" />
+      <stop offset="1" stop-color="#F1B7CE" />
+    </linearGradient>
+  </defs>
+
+  <!-- Dos trazos que se abren como un libro. -->
+  <path d="M44 196 C62 166 88 151 118 136" fill="none" stroke="url(#morado)" stroke-width="17" stroke-linecap="round" />
+  <path d="M212 196 C194 166 168 151 138 136" fill="none" stroke="url(#rosa)" stroke-width="17" stroke-linecap="round" />
+
+  <!-- Tallo que conecta el libro con la flor. -->
+  <path d="M128 144 L128 112" fill="none" stroke="#7A6AAF" stroke-width="9" stroke-linecap="round" />
+
+  <!-- Flor de cerezo de cinco pétalos. -->
+  <g fill="url(#petalo)">
+    <path d="M128 78 C107 61 106 35 128 27 C150 35 149 61 128 78 Z" />
+    <path d="M128 78 C107 61 106 35 128 27 C150 35 149 61 128 78 Z" transform="rotate(72 128 78)" />
+    <path d="M128 78 C107 61 106 35 128 27 C150 35 149 61 128 78 Z" transform="rotate(144 128 78)" />
+    <path d="M128 78 C107 61 106 35 128 27 C150 35 149 61 128 78 Z" transform="rotate(216 128 78)" />
+    <path d="M128 78 C107 61 106 35 128 27 C150 35 149 61 128 78 Z" transform="rotate(288 128 78)" />
+  </g>
+  <circle cx="128" cy="78" r="12" fill="#7A6AAF" />
+  <circle cx="128" cy="78" r="5" fill="#F1B7CE" />
+</svg>

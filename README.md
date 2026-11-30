@@ -15,10 +15,10 @@ Proyecto integrador «Soluciones Web de Impacto Real» — Ruta A: rescate y esc
 - Modo sin voz: si el navegador no tiene voces, el resaltado funciona con tiempos estimados.
 - Páginas informativas: inicio, métodos de estudio, recursos gratuitos, proyecto y ayuda.
 - Identidad visual: barra rosa translúcida, paisaje cerezo/lavanda con pétalos animados y tarjetas tematizadas.
-- Logotipo propio (libro abierto, flor de cerezo y lavanda) en la barra y como favicon.
+- Logotipo PNG propio (flor de cerezo sobre dos trazos morado y rosa en forma de libro abierto), sin fondo, en la barra y como favicon.
 - Menú principal en este orden: Inicio, Métodos, Dictado, Memorizar, Práctica, Mis textos, Proyecto, Aprende Más y Ayuda. Preferencias ya no está en el menú; sus ajustes se alcanzan desde «Mi perfil».
 
-El logotipo está en `client/src/components/Logo.tsx` y el favicon en `client/public/favicon.svg`.
+Los PNG (`client/public/logo.png` y `client/public/favicon.png`) se generan desde la forma vectorial de `docs/logo.svg`.
 
 ## Estructura
 

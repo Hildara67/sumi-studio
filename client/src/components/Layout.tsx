@@ -24,7 +24,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <header className="barra-rosa sticky top-0 z-30 border-b border-cerezo-200/70">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3">
           <Link to="/" className="flex items-center gap-2" aria-label="Sumi Studio, ir al inicio">
-            <Logo className="h-9 w-9 shrink-0 drop-shadow-sm" />
+            <Logo className="h-10 w-10 shrink-0 drop-shadow-sm" />
             <span className="text-xl font-extrabold tracking-tight text-lavanda-700">
               Sumi<span className="text-cerezo-500">Studio</span>
             </span>
