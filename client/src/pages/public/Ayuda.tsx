@@ -13,22 +13,22 @@ export function Ayuda() {
       <p className="etiqueta">Guía de uso</p>
       <h1 className="titulo">Cómo usar Sumi Studio</h1>
       <div className="mt-8 grid gap-4 md:grid-cols-2">
-        {pasos.map(([titulo, texto]) => (
-          <article key={titulo} className="tarjeta">
+        {pasos.map(([titulo, texto], indice) => (
+          <article key={titulo} className={indice % 2 === 0 ? 'tarjeta-lavanda' : 'tarjeta-cerezo'}>
             <h2 className="font-bold text-lavanda-600">{titulo}</h2>
             <p className="mt-2 text-sm text-tinta/75">{texto}</p>
           </article>
         ))}
       </div>
 
-      <section className="tarjeta mt-8">
+      <section className="tarjeta-cerezo mt-8">
         <h2 className="text-xl font-bold text-lavanda-600">Voces y compatibilidad</h2>
         <p className="mt-2 text-sm text-tinta/75">
           Sumi Studio usa las voces instaladas en tu navegador. Funciona mejor en Chrome. Si el equipo no tiene voces, la herramienta lo avisa y mantiene el resaltado palabra por palabra con tiempos estimados (modo sin voz). En Linux con Chrome puede aparecer una voz sintética tipo espeak; es normal.
         </p>
       </section>
 
-      <section className="tarjeta mt-4">
+      <section className="tarjeta-lavanda mt-4">
         <h2 className="text-xl font-bold text-lavanda-600">Preguntas frecuentes</h2>
         <dl className="mt-3 space-y-3 text-sm">
           <div>

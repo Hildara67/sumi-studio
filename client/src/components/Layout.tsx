@@ -1,6 +1,9 @@
 import { useState, type ReactNode } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Paisaje } from './Paisaje';
+import { Petalos } from './Petalos';
 import { useAuth } from '../hooks/useAuth';
+import { enlacesMenu } from '../lib/navegacion';
 
 export function Layout({ children }: { children: ReactNode }) {
   const { user, logout } = useAuth();
@@ -12,75 +15,74 @@ export function Layout({ children }: { children: ReactNode }) {
     navigate('/');
   };
 
-  const enlacesPublicos = [
-    ['/', 'Inicio'],
-    ['/metodos', 'Métodos'],
-    ['/recursos', 'Aprende más'],
-    ['/proyecto', 'Proyecto'],
-    ['/ayuda', 'Ayuda'],
-  ];
-
-  const enlacesPrivados = [
-    ['/app', 'Dictado'],
-    ['/memorizar', 'Memorizar'],
-    ['/practica', 'Práctica'],
-    ['/documentos', 'Mis textos'],
-    ['/preferencias', 'Preferencias'],
-  ];
-
   return (
-    <div className="min-h-screen">
-      <header className="sticky top-0 z-30 border-b border-lavanda-100 bg-white/90 backdrop-blur">
+    <div className="relative min-h-screen">
+      <Paisaje />
+      <Petalos />
+
+      <header className="barra-rosa sticky top-0 z-30 border-b border-cerezo-200/70">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3">
-          <Link to="/" className="text-xl font-extrabold tracking-tight text-lavanda-600">
-            Sumi<span className="text-cerezo-400">Studio</span>
+          {/* Logo pendiente de diseño: por ahora se mantiene la marca de texto. */}
+          <Link to="/" className="text-xl font-extrabold tracking-tight text-lavanda-700">
+            Sumi<span className="text-cerezo-500">Studio</span>
           </Link>
+
           <button
-            className="rounded-lg border border-lavanda-200 px-3 py-1 text-sm text-lavanda-600 md:hidden"
+            className="rounded-lg border border-cerezo-300 bg-white/60 px-3 py-1 text-sm text-lavanda-600 md:hidden"
             onClick={() => setAbierto((valor) => !valor)}
             aria-label="Abrir menú"
+            aria-expanded={abierto}
           >
             ☰
           </button>
+
           <nav
-            className={`${abierto ? 'flex' : 'hidden'} w-full flex-wrap items-center gap-x-4 gap-y-2 text-sm md:flex md:w-auto`}
+            className={`${abierto ? 'flex' : 'hidden'} w-full flex-col gap-3 text-sm md:flex md:w-auto md:flex-row md:items-center`}
+            aria-label="Navegación principal"
           >
-            {enlacesPublicos.map(([ruta, texto]) => (
-              <Link key={ruta} to={ruta} className="font-medium text-tinta hover:text-cerezo-500" onClick={() => setAbierto(false)}>
-                {texto}
-              </Link>
-            ))}
-            {user && enlacesPrivados.map(([ruta, texto]) => (
-              <Link key={ruta} to={ruta} className="font-semibold text-lavanda-600 hover:text-cerezo-500" onClick={() => setAbierto(false)}>
-                {texto}
-              </Link>
-            ))}
-            {user ? (
-              <>
-                <Link to="/perfil" className="font-medium text-tinta hover:text-cerezo-500" onClick={() => setAbierto(false)}>
-                  {user.nombre}
-                </Link>
-                <button onClick={cerrar} className="btn-secundario !px-3 !py-1.5">
-                  Salir
-                </button>
-              </>
-            ) : (
-              <>
-                <Link to="/login" className="font-semibold text-lavanda-600 hover:text-cerezo-500" onClick={() => setAbierto(false)}>
-                  Entrar
-                </Link>
-                <Link to="/registro" className="btn-primary !px-4 !py-1.5" onClick={() => setAbierto(false)}>
-                  Regístrate
-                </Link>
-              </>
-            )}
+            <div className="flex flex-wrap items-center gap-x-1 gap-y-1 md:gap-x-2">
+              {enlacesMenu.map(({ ruta, texto, privado }) => (
+                <NavLink
+                  key={ruta}
+                  to={ruta}
+                  end={ruta === '/'}
+                  onClick={() => setAbierto(false)}
+                  title={privado && !user ? 'Requiere iniciar sesión' : undefined}
+                  className={({ isActive }) => `enlace-barra${isActive ? ' enlace-barra-activo' : ''}`}
+                >
+                  {texto}
+                </NavLink>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2 md:ml-3">
+              {user ? (
+                <>
+                  <Link to="/perfil" className="enlace-barra" onClick={() => setAbierto(false)}>
+                    {user.nombre}
+                  </Link>
+                  <button onClick={cerrar} className="btn-secundario !px-3 !py-1.5">
+                    Salir
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link to="/login" className="enlace-barra" onClick={() => setAbierto(false)}>
+                    Entrar
+                  </Link>
+                  <Link to="/registro" className="btn-primary !px-4 !py-1.5" onClick={() => setAbierto(false)}>
+                    Regístrate
+                  </Link>
+                </>
+              )}
+            </div>
           </nav>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 py-10">{children}</main>
+      <main className="relative z-10 mx-auto max-w-6xl px-5 py-10">{children}</main>
 
-      <footer className="border-t border-lavanda-100 bg-white py-6 text-center text-sm text-lavanda-500">
+      <footer className="relative z-10 border-t border-cerezo-200/70 bg-cerezo-50/70 py-6 text-center text-sm text-lavanda-600 backdrop-blur">
         © 2026 Sumi Studio · Aprende a memorizar escuchando
       </footer>
     </div>

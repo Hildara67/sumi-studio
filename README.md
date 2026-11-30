@@ -14,6 +14,10 @@ Proyecto integrador «Soluciones Web de Impacto Real» — Ruta A: rescate y esc
 - **Práctica** (`/practica`): la voz dice una palabra, el usuario la escribe y se corrige; puntaje final y pantalla completa.
 - Modo sin voz: si el navegador no tiene voces, el resaltado funciona con tiempos estimados.
 - Páginas informativas: inicio, métodos de estudio, recursos gratuitos, proyecto y ayuda.
+- Identidad visual: barra rosa translúcida, paisaje cerezo/lavanda con pétalos animados y tarjetas tematizadas.
+- Menú principal en este orden: Inicio, Métodos, Dictado, Memorizar, Práctica, Mis textos, Proyecto, Aprende Más y Ayuda. Preferencias ya no está en el menú; sus ajustes se alcanzan desde «Mi perfil».
+
+> **Pendiente de diseño:** logo y favicon. Por ahora se usa la marca de texto «SumiStudio».
 
 ## Estructura
 

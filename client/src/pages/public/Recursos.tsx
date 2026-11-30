@@ -49,8 +49,8 @@ export function Recursos() {
         Enlaces externos seleccionados para complementar tu práctica. Sumi Studio no aloja cursos ni registra tu progreso en estos sitios.
       </p>
       <div className="mt-8 grid gap-6 md:grid-cols-2">
-        {categorias.map((categoria) => (
-          <section key={categoria.titulo} className="tarjeta">
+        {categorias.map((categoria, indice) => (
+          <section key={categoria.titulo} className={indice % 2 === 0 ? 'tarjeta-lavanda' : 'tarjeta-cerezo'}>
             <h2 className="text-lg font-bold text-lavanda-600">{categoria.titulo}</h2>
             <ul className="mt-3 space-y-3">
               {categoria.recursos.map((recurso) => (

@@ -59,7 +59,7 @@ export function Documentos() {
         <p className="mt-2 text-sm text-tinta/70">Crea, edita y elimina los textos que alimentan los tres módulos.</p>
       </div>
 
-      <section className="tarjeta">
+      <section className="tarjeta-lavanda">
         <h2 className="mb-4 text-lg font-bold text-lavanda-600">Nuevo texto</h2>
         <form onSubmit={crear} className="grid gap-4 md:grid-cols-2">
           <label className="block text-sm font-semibold md:col-span-1">
@@ -97,7 +97,7 @@ export function Documentos() {
         {respuesta.items.length ? (
           <div className="grid gap-4 md:grid-cols-2">
             {respuesta.items.map((documento) => (
-              <article key={documento.id} className="tarjeta">
+              <article key={documento.id} className="tarjeta-cerezo">
                 <h3 className="font-bold text-lavanda-700">{documento.titulo}</h3>
                 <p className="mt-1 text-xs uppercase tracking-wide text-cerezo-500">{documento.idioma}</p>
                 <p className="mt-2 line-clamp-3 text-sm text-tinta/70">{documento.contenido}</p>

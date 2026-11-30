@@ -48,8 +48,8 @@ export function Metodos() {
         Estas seis técnicas son la base de Sumi Studio. Cada una tiene un módulo de la herramienta pensado para aplicarla.
       </p>
       <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {metodos.map((metodo) => (
-          <article key={metodo.nombre} className="tarjeta flex flex-col">
+        {metodos.map((metodo, indice) => (
+          <article key={metodo.nombre} className={`${indice % 2 === 0 ? 'tarjeta-lavanda' : 'tarjeta-cerezo'} flex flex-col`}>
             <h2 className="text-lg font-bold text-lavanda-600">{metodo.nombre}</h2>
             <p className="mt-2 text-sm text-tinta/75">{metodo.descripcion}</p>
             <p className="mt-3 text-sm font-medium text-cerezo-500">En Sumi Studio: {metodo.aplicacion}</p>

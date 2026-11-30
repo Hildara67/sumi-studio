@@ -12,14 +12,14 @@ export function Proyecto() {
       </div>
 
       <section className="grid gap-4 md:grid-cols-2">
-        <article className="tarjeta">
+        <article className="tarjeta-lavanda">
           <h2 className="font-bold text-lavanda-600">v0.1 · Versión inicial</h2>
           <p className="mt-2 text-sm text-tinta/75">
             Página estática con hero, beneficios, cómo funciona, seis métodos de estudio, recursos externos, sobre el proyecto y contacto. Sin cuentas ni base de datos.
           </p>
           <p className="mt-3 text-xs text-lavanda-500">Conservada en <code>legacy/</code> y en el primer commit del repositorio.</p>
         </article>
-        <article className="tarjeta">
+        <article className="tarjeta-cerezo">
           <h2 className="font-bold text-cerezo-500">v1.0 · MVP escalado</h2>
           <p className="mt-2 text-sm text-tinta/75">
             Autenticación, CRUD de documentos en PostgreSQL, preferencias guardadas, palabras clave y los módulos de dictado, memorización y práctica. Desplegado con HTTPS.
@@ -28,7 +28,7 @@ export function Proyecto() {
         </article>
       </section>
 
-      <section className="tarjeta">
+      <section className="tarjeta-lavanda">
         <h2 className="text-xl font-bold text-lavanda-600">Arquitectura</h2>
         <pre className="mt-4 overflow-x-auto rounded-xl bg-lavanda-50 p-4 text-sm text-tinta/80">{`Navegador (React + Vite)
         │  HTTPS / cookies httpOnly

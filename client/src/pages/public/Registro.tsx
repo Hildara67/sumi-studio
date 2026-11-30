@@ -33,7 +33,7 @@ export function Registro() {
     <div className="mx-auto max-w-md">
       <h1 className="titulo">Crear cuenta</h1>
       <p className="mt-2 text-sm text-tinta/70">Guarda tus textos y tus ajustes de voz.</p>
-      <form onSubmit={enviar} className="tarjeta mt-6 space-y-4">
+      <form onSubmit={enviar} className="tarjeta-cerezo mt-6 space-y-4">
         <label className="block text-sm font-semibold">
           Nombre
           <input className="input mt-1" required minLength={2} maxLength={80} value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Ana" />

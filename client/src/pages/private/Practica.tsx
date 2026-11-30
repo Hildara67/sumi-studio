@@ -174,7 +174,7 @@ export function Practica() {
             </select>
             {!documentos.length && <p className="text-xs text-tinta/60">Primero <Link to="/documentos" className="enlace">crea un texto</Link>.</p>}
             <p className="text-xs text-lavanda-500">
-              Para cambiar la voz o la velocidad, usa <Link to="/preferencias" className="enlace">Preferencias</Link>.
+              Para cambiar la voz o la velocidad, abre tus <Link to="/preferencias" className="enlace">ajustes de voz</Link>.
             </p>
           </div>
         </aside>

@@ -28,7 +28,7 @@ export function Login() {
     <div className="mx-auto max-w-md">
       <h1 className="titulo">Entrar</h1>
       <p className="mt-2 text-sm text-tinta/70">Continúa practicando con tus textos guardados.</p>
-      <form onSubmit={enviar} className="tarjeta mt-6 space-y-4">
+      <form onSubmit={enviar} className="tarjeta-lavanda mt-6 space-y-4">
         <label className="block text-sm font-semibold">
           Correo
           <input className="input mt-1" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="tu@correo.com" />

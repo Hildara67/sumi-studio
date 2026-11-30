@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 
 export function Perfil() {
@@ -35,6 +35,16 @@ export function Perfil() {
         >
           Cerrar sesión
         </button>
+      </section>
+
+      <section className="tarjeta-lavanda">
+        <h2 className="font-bold text-lavanda-600">Ajustes de voz</h2>
+        <p className="mt-2 text-sm text-tinta/70">
+          Velocidad, tono, volumen e idioma se guardan en tu cuenta. Puedes cambiarlos cuando quieras.
+        </p>
+        <Link to="/preferencias" className="btn-secundario mt-4">
+          Abrir ajustes de voz
+        </Link>
       </section>
     </div>
   );
