@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ControlesVoz } from '../../components/ControlesVoz';
 import { DiagnosticoVoz } from '../../components/DiagnosticoVoz';
+import { FlashcardsSRS } from '../../components/FlashcardsSRS';
 import { VisorTexto } from '../../components/VisorTexto';
 import { useDocumentos } from '../../hooks/useDocumentos';
 import { usePreferencias } from '../../hooks/usePreferencias';
@@ -22,6 +23,7 @@ export function Memorizar() {
   const [ocultar, setOcultar] = useState(false);
   const [editable, setEditable] = useState(false);
   const [aviso, setAviso] = useState('');
+  const [vista, setVista] = useState<'visual' | 'tarjetas'>('visual');
 
   const elegir = async (id: string) => {
     setDocumentoId(id);
@@ -68,10 +70,35 @@ export function Memorizar() {
     <div className="space-y-6">
       <div>
         <p className="etiqueta">Módulo 02</p>
-        <h1 className="titulo">Memorización visual</h1>
-        <p className="mt-2 text-sm text-tinta/70">Las palabras clave se muestran más grandes. Ocúltalas para recordarlas sin mirar.</p>
+        <h1 className="titulo">{vista === 'tarjetas' ? 'Flashcards con repetición espaciada' : 'Memorización visual'}</h1>
+        <p className="mt-2 text-sm text-tinta/70">
+          {vista === 'tarjetas'
+            ? 'Repasa tarjetas generadas a partir de tus textos. El sistema programa cada repaso según tus aciertos.'
+            : 'Las palabras clave se muestran más grandes. Ocúltalas para recordarlas sin mirar.'}
+        </p>
       </div>
 
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          className={vista === 'visual' ? 'btn-primary !py-2' : 'btn-secundario !py-2'}
+          onClick={() => setVista('visual')}
+        >
+          Texto visual
+        </button>
+        <button
+          type="button"
+          className={vista === 'tarjetas' ? 'btn-primary !py-2' : 'btn-secundario !py-2'}
+          onClick={() => setVista('tarjetas')}
+        >
+          Flashcards SRS
+        </button>
+      </div>
+
+      {vista === 'tarjetas' ? (
+        <FlashcardsSRS />
+      ) : (
+        <>
       <DiagnosticoVoz soportado={soportado} conVoz={conVoz} cantidad={voces.length} />
 
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
@@ -124,6 +151,8 @@ export function Memorizar() {
           <ControlesVoz preferencias={preferencias} voces={voces} onChange={actualizar} />
         </aside>
       </div>
+        </>
+      )}
     </div>
   );
 }

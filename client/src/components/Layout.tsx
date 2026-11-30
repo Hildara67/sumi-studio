@@ -3,6 +3,8 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { Logo } from './Logo';
 import { Paisaje } from './Paisaje';
 import { Petalos } from './Petalos';
+import { AsistenteFlotante } from './AsistenteFlotante';
+import { BotonesCompartir } from './BotonesCompartir';
 import { useAuth } from '../hooks/useAuth';
 import { enlacesMenu } from '../lib/navegacion';
 
@@ -85,9 +87,20 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <main className="relative z-10 mx-auto max-w-6xl px-5 py-10">{children}</main>
 
-      <footer className="relative z-10 border-t border-cerezo-200/70 bg-cerezo-50/70 py-6 text-center text-sm text-lavanda-600 backdrop-blur">
-        © 2026 Sumi Studio · Aprende a memorizar escuchando
+      <footer className="relative z-10 border-t border-cerezo-200/70 bg-cerezo-50/70 py-6 text-sm text-lavanda-600 backdrop-blur">
+        <div className="mx-auto max-w-6xl px-5 text-center">
+          <p>© 2026 Sumi Studio · Aprende a memorizar escuchando</p>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+            <Link to="/contacto" className="enlace text-sm">Contacto</Link>
+            <span aria-hidden="true" className="text-cerezo-300">·</span>
+            <Link to="/proyecto" className="enlace text-sm">Sobre el proyecto</Link>
+            <span aria-hidden="true" className="text-cerezo-300">·</span>
+            <BotonesCompartir compacto />
+          </div>
+        </div>
       </footer>
+
+      <AsistenteFlotante />
     </div>
   );
 }

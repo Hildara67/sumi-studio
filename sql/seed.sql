@@ -12,8 +12,12 @@ SELECT id,
        'Ciclo del agua',
        'El agua circula continuamente entre la atmosfera, la superficie y el subsuelo. La evaporacion eleva el agua a la atmosfera. La condensacion forma nubes. La precipitacion devuelve el agua a la tierra. La escorrentia lleva el agua hacia los rios y los mares.',
        'es'
-FROM usuarios WHERE email = 'demo@sumi-studio.local'
-ON CONFLICT DO NOTHING;
+FROM usuarios u
+WHERE u.email = 'demo@sumi-studio.local'
+  AND NOT EXISTS (
+    SELECT 1 FROM documentos d
+    WHERE d.usuario_id = u.id AND d.titulo = 'Ciclo del agua'
+  );
 
 INSERT INTO palabras_clave (documento_id, texto, posicion)
 SELECT d.id, k.texto, k.posicion

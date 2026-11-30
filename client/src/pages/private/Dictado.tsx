@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ControlesVoz } from '../../components/ControlesVoz';
 import { DiagnosticoVoz } from '../../components/DiagnosticoVoz';
+import { DictadoHuecos } from '../../components/DictadoHuecos';
 import { VisorTexto } from '../../components/VisorTexto';
 import { useDocumentos } from '../../hooks/useDocumentos';
 import { usePreferencias } from '../../hooks/usePreferencias';
@@ -26,6 +27,7 @@ export function Dictado() {
   const [texto, setTexto] = useState('');
   const [idioma, setIdioma] = useState('es');
   const [aviso, setAviso] = useState('');
+  const [modo, setModo] = useState<'lectura' | 'huecos'>('lectura');
 
   const elegirDocumento = async (id: string) => {
     setDocumentoId(id);
@@ -62,12 +64,33 @@ export function Dictado() {
         <div>
           <p className="etiqueta">Módulo 01</p>
           <h1 className="titulo">Dictado</h1>
-          <p className="mt-2 text-sm text-tinta/70">Pega un texto, ajusta la voz y escúchalo a tu ritmo.</p>
+          <p className="mt-2 text-sm text-tinta/70">
+            {modo === 'huecos'
+              ? 'Escucha el texto y completa las palabras que faltan. Ajusta el porcentaje de huecos a tu nivel.'
+              : 'Pega un texto, ajusta la voz y escúchalo a tu ritmo.'}
+          </p>
         </div>
         <Link to="/documentos" className="btn-secundario">Ir a mis textos</Link>
       </div>
 
       <DiagnosticoVoz soportado={soportado} conVoz={conVoz} cantidad={voces.length} />
+
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          className={modo === 'lectura' ? 'btn-primary !py-2' : 'btn-secundario !py-2'}
+          onClick={() => setModo('lectura')}
+        >
+          Lectura guiada
+        </button>
+        <button
+          type="button"
+          className={modo === 'huecos' ? 'btn-primary !py-2' : 'btn-secundario !py-2'}
+          onClick={() => setModo('huecos')}
+        >
+          Dictado con huecos
+        </button>
+      </div>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <section className="space-y-4">
@@ -106,8 +129,20 @@ export function Dictado() {
 
           {texto && (
             <div className="tarjeta">
-              <h2 className="mb-3 font-bold text-lavanda-600">Texto en curso</h2>
-              <VisorTexto texto={texto} indiceActivo={indice} palabras={[]} />
+              <h2 className="mb-3 font-bold text-lavanda-600">
+                {modo === 'huecos' ? 'Completa los huecos' : 'Texto en curso'}
+              </h2>
+              {modo === 'huecos' ? (
+                <DictadoHuecos
+                  texto={texto}
+                  idioma={idioma}
+                  preferencias={preferencias}
+                  hablar={hablar}
+                  detener={detener}
+                />
+              ) : (
+                <VisorTexto texto={texto} indiceActivo={indice} palabras={[]} />
+              )}
             </div>
           )}
         </section>

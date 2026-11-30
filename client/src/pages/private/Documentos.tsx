@@ -59,6 +59,24 @@ export function Documentos() {
         <p className="mt-2 text-sm text-tinta/70">Crea, edita y elimina los textos que alimentan los tres módulos.</p>
       </div>
 
+      <section className="tarjeta-lavanda flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-widest text-cerezo-500">Asistente de estudio</p>
+          <h2 className="mt-1 text-lg font-bold text-lavanda-700">Convierte un PDF en material de repaso</h2>
+          <p className="mt-1 max-w-2xl text-sm text-tinta/70">
+            Sube un PDF y obtén un resumen, puntos clave y preguntas. También puedes preguntarle dudas y guardar el
+            resumen como texto de dictado.
+          </p>
+        </div>
+        <button
+          type="button"
+          className="btn-cerezo"
+          onClick={() => window.dispatchEvent(new Event('sumi:abrir-asistente'))}
+        >
+          Abrir asistente
+        </button>
+      </section>
+
       <section className="tarjeta-lavanda">
         <h2 className="mb-4 text-lg font-bold text-lavanda-600">Nuevo texto</h2>
         <form onSubmit={crear} className="grid gap-4 md:grid-cols-2">

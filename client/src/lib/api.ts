@@ -1,12 +1,28 @@
 import type {
+  Cuestionario,
   Documento,
+  MensajeIA,
   PalabraClave,
   Preferencias,
+  ResumenIA,
+  ResumenIAHistorial,
   RespuestaDocumentos,
+  Tarjeta,
   Usuario,
 } from '../types';
 
 const BASE = '/api';
+
+async function mensajeDeError(response: Response): Promise<string> {
+  let message = `Error ${response.status}`;
+  try {
+    const body = await response.json();
+    message = body.error ?? body.details?.[0]?.mensaje ?? message;
+  } catch {
+    // respuesta sin cuerpo JSON
+  }
+  return message;
+}
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const response = await fetch(`${BASE}${path}`, {
@@ -18,18 +34,20 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     },
   });
 
-  if (!response.ok) {
-    let message = `Error ${response.status}`;
-    try {
-      const body = await response.json();
-      message = body.error ?? body.details?.[0]?.mensaje ?? message;
-    } catch {
-      // respuesta sin cuerpo JSON
-    }
-    throw new Error(message);
-  }
+  if (!response.ok) throw new Error(await mensajeDeError(response));
 
   if (response.status === 204) return undefined as T;
+  return (await response.json()) as T;
+}
+
+async function requestForm<T>(path: string, form: FormData): Promise<T> {
+  const response = await fetch(`${BASE}${path}`, {
+    method: 'POST',
+    credentials: 'include',
+    body: form,
+  });
+
+  if (!response.ok) throw new Error(await mensajeDeError(response));
   return (await response.json()) as T;
 }
 
@@ -65,4 +83,35 @@ export const api = {
   obtenerPreferencias: () => request<{ preferencias: Preferencias }>('/preferencias'),
   guardarPreferencias: (preferencias: Preferencias) =>
     request<{ preferencias: Preferencias }>('/preferencias', json('PUT', preferencias)),
+
+  estadoAsistente: () => request<{ configurado: boolean }>('/asistente/estado'),
+  listarResumenes: () => request<{ resumenes: ResumenIAHistorial[] }>('/asistente/resumenes'),
+  resumirPdf: (archivo: File) => {
+    const form = new FormData();
+    form.append('pdf', archivo);
+    return requestForm<{ resumen: ResumenIA; archivo_nombre: string }>('/asistente/pdf', form);
+  },
+  obtenerResumen: (id: string) =>
+    request<{ resumen: ResumenIA; mensajes: MensajeIA[] }>(`/asistente/${id}`),
+  chatearResumen: (id: string, mensaje: string) =>
+    request<{ respuesta: string; mensajes: MensajeIA[] }>(
+      `/asistente/${id}/chat`,
+      json('POST', { mensaje }),
+    ),
+  eliminarResumen: (id: string) => request<void>(`/asistente/${id}`, json('DELETE')),
+
+  generarCuestionario: (documento_id: string, cantidad = 6) =>
+    request<{ cuestionario: Cuestionario }>(
+      '/cuestionarios',
+      json('POST', { documento_id, cantidad }),
+    ),
+  obtenerCuestionario: (id: string) =>
+    request<{ cuestionario: Cuestionario }>(`/cuestionarios/${id}`),
+
+  listarTarjetas: (documento_id: string) =>
+    request<{ tarjetas: Tarjeta[] }>(`/tarjetas?documento_id=${encodeURIComponent(documento_id)}`),
+  generarTarjetas: (documento_id: string, cantidad = 8) =>
+    request<{ tarjetas: Tarjeta[] }>('/tarjetas/generar', json('POST', { documento_id, cantidad })),
+  revisarTarjeta: (id: string, acierto: boolean) =>
+    request<{ tarjeta: Tarjeta }>(`/tarjetas/${id}/revisar`, json('POST', { acierto })),
 };

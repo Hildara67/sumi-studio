@@ -34,3 +34,52 @@ export interface RespuestaDocumentos {
   limit: number;
   offset: number;
 }
+
+export interface ResumenIA {
+  id: string;
+  titulo: string;
+  archivo_nombre: string;
+  resumen: string;
+  puntos_clave: string[];
+  preguntas: string[];
+  created_at: string;
+}
+
+export interface ResumenIAHistorial {
+  id: string;
+  titulo: string;
+  archivo_nombre: string;
+  created_at: string;
+}
+
+export interface MensajeIA {
+  id?: string;
+  rol: 'usuario' | 'asistente';
+  contenido: string;
+  created_at?: string;
+}
+
+export interface PreguntaQuiz {
+  pregunta: string;
+  opciones: string[];
+  correcta: number;
+  explicacion: string;
+}
+
+export interface Cuestionario {
+  id: string;
+  documento_id: string | null;
+  titulo: string;
+  preguntas: PreguntaQuiz[];
+  created_at: string;
+}
+
+export interface Tarjeta {
+  id: string;
+  documento_id: string;
+  frente: string;
+  dorso: string;
+  nivel: number;
+  proxima_revision: string;
+  created_at: string;
+}

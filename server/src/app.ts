@@ -7,6 +7,9 @@ import rateLimit from 'express-rate-limit';
 import { authRouter } from './modules/auth.js';
 import { documentosRouter } from './modules/documentos.js';
 import { preferenciasRouter } from './modules/preferencias.js';
+import { asistenteRouter } from './modules/asistente.js';
+import { cuestionariosRouter } from './modules/cuestionarios.js';
+import { tarjetasRouter } from './modules/tarjetas.js';
 import { errorHandler } from './middleware/error.js';
 
 export const app = express();
@@ -46,6 +49,9 @@ app.use('/api', apiLimiter);
 app.use('/api/auth', authRouter);
 app.use('/api/documentos', documentosRouter);
 app.use('/api/preferencias', preferenciasRouter);
+app.use('/api/asistente', asistenteRouter);
+app.use('/api/cuestionarios', cuestionariosRouter);
+app.use('/api/tarjetas', tarjetasRouter);
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Ruta no encontrada' }));
 
 app.use(express.static(dist));

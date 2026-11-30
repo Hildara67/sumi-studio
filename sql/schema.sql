@@ -22,6 +22,66 @@ CREATE TABLE IF NOT EXISTS documentos (
 CREATE INDEX IF NOT EXISTS idx_documentos_usuario_updated
   ON documentos (usuario_id, updated_at DESC);
 
+-- Asistente de PDF: resúmenes generados y conversaciones de seguimiento.
+CREATE TABLE IF NOT EXISTS resumenes (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  usuario_id uuid NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+  titulo varchar(160) NOT NULL,
+  archivo_nombre varchar(255) NOT NULL,
+  archivo_uri text,
+  resumen text NOT NULL,
+  puntos_clave jsonb NOT NULL DEFAULT '[]'::jsonb,
+  preguntas jsonb NOT NULL DEFAULT '[]'::jsonb,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_resumenes_usuario_created
+  ON resumenes (usuario_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS conversaciones_ia (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  resumen_id uuid NOT NULL REFERENCES resumenes(id) ON DELETE CASCADE,
+  usuario_id uuid NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+  rol varchar(12) NOT NULL CHECK (rol IN ('usuario', 'asistente')),
+  contenido text NOT NULL CHECK (char_length(contenido) BETWEEN 1 AND 8000),
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_conversaciones_resumen_created
+  ON conversaciones_ia (resumen_id, created_at ASC);
+
+-- Quiz de comprensión generado a partir de un documento.
+CREATE TABLE IF NOT EXISTS cuestionarios (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  usuario_id uuid NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+  documento_id uuid REFERENCES documentos(id) ON DELETE SET NULL,
+  titulo varchar(120) NOT NULL,
+  preguntas jsonb NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_cuestionarios_usuario_created
+  ON cuestionarios (usuario_id, created_at DESC);
+
+-- Tarjetas de memoria con repetición espaciada.
+CREATE TABLE IF NOT EXISTS tarjetas (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  usuario_id uuid NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+  documento_id uuid NOT NULL REFERENCES documentos(id) ON DELETE CASCADE,
+  frente varchar(200) NOT NULL,
+  dorso varchar(400) NOT NULL,
+  nivel integer NOT NULL DEFAULT 0 CHECK (nivel BETWEEN 0 AND 6),
+  proxima_revision timestamptz NOT NULL DEFAULT now(),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_tarjetas_usuario_revision
+  ON tarjetas (usuario_id, proxima_revision ASC);
+
+CREATE INDEX IF NOT EXISTS idx_tarjetas_documento
+  ON tarjetas (documento_id);
+
 CREATE TABLE IF NOT EXISTS preferencias (
   usuario_id uuid PRIMARY KEY REFERENCES usuarios(id) ON DELETE CASCADE,
   velocidad real NOT NULL DEFAULT 1 CHECK (velocidad BETWEEN 0.5 AND 2),

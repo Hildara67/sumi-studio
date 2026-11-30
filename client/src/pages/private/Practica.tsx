@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DiagnosticoVoz } from '../../components/DiagnosticoVoz';
+import { QuizComprension } from '../../components/QuizComprension';
 import { useDocumentos } from '../../hooks/useDocumentos';
 import { usePreferencias } from '../../hooks/usePreferencias';
 import { api } from '../../lib/api';
@@ -22,6 +23,7 @@ export function Practica() {
   const [aciertos, setAciertos] = useState(0);
   const [activo, setActivo] = useState(false);
   const [terminado, setTerminado] = useState(false);
+  const [vista, setVista] = useState<'escritura' | 'comprension'>('escritura');
   const temporizador = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(
@@ -94,10 +96,35 @@ export function Practica() {
     <div className="space-y-6">
       <div>
         <p className="etiqueta">Módulo 03</p>
-        <h1 className="titulo">Práctica de escritura</h1>
-        <p className="mt-2 text-sm text-tinta/70">Escucha cada palabra y escríbela. La corrección es guiada: avanzamos cuando compruebas tu respuesta.</p>
+        <h1 className="titulo">{vista === 'comprension' ? 'Práctica de comprensión' : 'Práctica de escritura'}</h1>
+        <p className="mt-2 text-sm text-tinta/70">
+          {vista === 'comprension'
+            ? 'Responde preguntas generadas a partir de tus textos para comprobar cuánto has entendido.'
+            : 'Escucha cada palabra y escríbela. La corrección es guiada: avanzamos cuando compruebas tu respuesta.'}
+        </p>
       </div>
 
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          className={vista === 'escritura' ? 'btn-primary !py-2' : 'btn-secundario !py-2'}
+          onClick={() => setVista('escritura')}
+        >
+          Escritura guiada
+        </button>
+        <button
+          type="button"
+          className={vista === 'comprension' ? 'btn-primary !py-2' : 'btn-secundario !py-2'}
+          onClick={() => setVista('comprension')}
+        >
+          Quiz de comprensión
+        </button>
+      </div>
+
+      {vista === 'comprension' ? (
+        <QuizComprension />
+      ) : (
+        <>
       <DiagnosticoVoz soportado={soportado} conVoz={conVoz} cantidad={voces.length} />
 
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
@@ -179,6 +206,8 @@ export function Practica() {
           </div>
         </aside>
       </div>
+        </>
+      )}
     </div>
   );
 }

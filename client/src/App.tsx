@@ -7,6 +7,7 @@ import { Metodos } from './pages/public/Metodos';
 import { Recursos } from './pages/public/Recursos';
 import { Proyecto } from './pages/public/Proyecto';
 import { Ayuda } from './pages/public/Ayuda';
+import { Contacto } from './pages/public/Contacto';
 import { Login } from './pages/public/Login';
 import { Registro } from './pages/public/Registro';
 import { Dictado } from './pages/private/Dictado';
@@ -36,6 +37,7 @@ export function App() {
           <Route path="/recursos" element={<Recursos />} />
           <Route path="/proyecto" element={<Proyecto />} />
           <Route path="/ayuda" element={<Ayuda />} />
+          <Route path="/contacto" element={<Contacto />} />
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Registro />} />
           <Route path="/app" element={<ProtectedRoute><Dictado /></ProtectedRoute>} />
