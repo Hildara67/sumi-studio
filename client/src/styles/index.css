@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --lavanda: #7a6aaf;
+  --lavanda-claro: #b9a9e0;
+  --cerezo: #efa7c0;
+  --fondo: #fbfafe;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-fondo text-tinta font-sans antialiased; }
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition;
+  }
+  .btn-primary { @apply btn bg-lavanda-500 text-white hover:bg-lavanda-600 shadow-suave; }
+  .btn-secundario { @apply btn border border-lavanda-200 bg-white text-lavanda-600 hover:bg-lavanda-50; }
+  .btn-cerezo { @apply btn bg-cerezo-400 text-white hover:bg-cerezo-500; }
+  .tarjeta { @apply rounded-2xl border border-lavanda-100 bg-white p-5 shadow-suave; }
+  .input {
+    @apply w-full rounded-xl border border-lavanda-200 bg-white px-3.5 py-2.5 text-sm outline-none placeholder:text-lavanda-300 focus:border-lavanda-400 focus:ring-2 focus:ring-lavanda-100;
+  }
+  .etiqueta { @apply text-xs font-bold uppercase tracking-widest text-lavanda-500; }
+  .titulo { @apply text-3xl font-extrabold tracking-tight text-lavanda-700; }
+  .enlace { @apply font-semibold text-lavanda-600 underline decoration-cerezo-300 underline-offset-4 hover:text-cerezo-500; }
+}
+
+.palabra {
+  @apply rounded-lg px-1 py-0.5 transition-colors duration-150;
+}
+.palabra-clave {
+  @apply font-bold text-lavanda-700;
+  font-size: 1.18em;
+}
+.palabra-activa {
+  @apply bg-cerezo-200 text-tinta;
+}
+.palabra-oculta {
+  @apply rounded-md bg-lavanda-100 text-transparent select-none;
+}
+.palabra-oculta::after {
+  content: '____';
+  color: var(--lavanda);
+}
+
+.rango { @apply h-2 w-full cursor-pointer accent-lavanda-500; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
