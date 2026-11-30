@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Logo } from './Logo';
 import { Paisaje } from './Paisaje';
 import { Petalos } from './Petalos';
 import { useAuth } from '../hooks/useAuth';
@@ -22,9 +23,11 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <header className="barra-rosa sticky top-0 z-30 border-b border-cerezo-200/70">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3">
-          {/* Logo pendiente de diseño: por ahora se mantiene la marca de texto. */}
-          <Link to="/" className="text-xl font-extrabold tracking-tight text-lavanda-700">
-            Sumi<span className="text-cerezo-500">Studio</span>
+          <Link to="/" className="flex items-center gap-2" aria-label="Sumi Studio, ir al inicio">
+            <Logo className="h-9 w-9 shrink-0 drop-shadow-sm" />
+            <span className="text-xl font-extrabold tracking-tight text-lavanda-700">
+              Sumi<span className="text-cerezo-500">Studio</span>
+            </span>
           </Link>
 
           <button

@@ -16,8 +16,7 @@ export function Home() {
   return (
     <div className="space-y-16">
       <section className="rounded-3xl border border-cerezo-100 bg-gradient-to-br from-white/90 via-cerezo-50/80 to-lavanda-100/80 px-6 py-16 text-center shadow-suave backdrop-blur-sm">
-        <p className="etiqueta">Proyecto integrador · Soluciones Web de Impacto Real</p>
-        <h1 className="mx-auto mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-lavanda-700 sm:text-5xl">
+        <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-lavanda-700 sm:text-5xl">
           Aprende a memorizar <span className="text-cerezo-400">escuchando</span>
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-tinta/80">

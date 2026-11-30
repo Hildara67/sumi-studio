@@ -15,9 +15,10 @@ Proyecto integrador «Soluciones Web de Impacto Real» — Ruta A: rescate y esc
 - Modo sin voz: si el navegador no tiene voces, el resaltado funciona con tiempos estimados.
 - Páginas informativas: inicio, métodos de estudio, recursos gratuitos, proyecto y ayuda.
 - Identidad visual: barra rosa translúcida, paisaje cerezo/lavanda con pétalos animados y tarjetas tematizadas.
+- Logotipo propio (libro abierto, flor de cerezo y lavanda) en la barra y como favicon.
 - Menú principal en este orden: Inicio, Métodos, Dictado, Memorizar, Práctica, Mis textos, Proyecto, Aprende Más y Ayuda. Preferencias ya no está en el menú; sus ajustes se alcanzan desde «Mi perfil».
 
-> **Pendiente de diseño:** logo y favicon. Por ahora se usa la marca de texto «SumiStudio».
+El logotipo está en `client/src/components/Logo.tsx` y el favicon en `client/public/favicon.svg`.
 
 ## Estructura
 
