@@ -4,8 +4,8 @@ export interface EnlaceMenu {
   privado?: boolean;
 }
 
-/** Orden exacto de la barra: Inicio, Métodos, Dictado, Memorizar, Práctica,
- * Mis textos, Proyecto, Aprende Más, Ayuda. Preferencias queda fuera del menú. */
+/** Orden de la barra: Inicio, Métodos, Dictado, Memorizar, Práctica,
+ * Mis textos, Proyecto, Ayuda. Preferencias queda fuera del menú. */
 export const enlacesMenu: readonly EnlaceMenu[] = [
   { ruta: '/', texto: 'Inicio' },
   { ruta: '/metodos', texto: 'Métodos' },
@@ -14,6 +14,5 @@ export const enlacesMenu: readonly EnlaceMenu[] = [
   { ruta: '/practica', texto: 'Práctica', privado: true },
   { ruta: '/documentos', texto: 'Mis textos', privado: true },
   { ruta: '/proyecto', texto: 'Proyecto' },
-  { ruta: '/recursos', texto: 'Aprende Más' },
   { ruta: '/ayuda', texto: 'Ayuda' },
 ];
