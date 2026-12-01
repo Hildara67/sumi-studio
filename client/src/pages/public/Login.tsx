@@ -45,9 +45,6 @@ export function Login() {
       <p className="mt-4 text-sm text-tinta/70">
         ¿No tienes cuenta? <Link to="/registro" className="enlace">Regístrate</Link>
       </p>
-      <p className="mt-4 rounded-xl bg-lavanda-50 px-4 py-3 text-xs text-lavanda-600">
-        Cuenta de demostración: <strong>demo@sumi-studio.local</strong> / <strong>demo1234</strong>
-      </p>
     </div>
   );
 }
