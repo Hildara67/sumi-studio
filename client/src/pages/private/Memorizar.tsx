@@ -15,7 +15,7 @@ import type { PalabraClave } from '../../types';
 export function Memorizar() {
   const { documentos } = useDocumentos();
   const { preferencias, actualizar } = usePreferencias();
-  const { voces, hablando, indice, hablar, detener, soportado, conVoz } = useSpeech();
+  const { voces, hablando, indice, hablar, pausar, reanudar, detener, soportado, conVoz } = useSpeech();
   const [documentoId, setDocumentoId] = useState('');
   const [texto, setTexto] = useState('');
   const [idioma, setIdioma] = useState('es');
@@ -103,26 +103,30 @@ export function Memorizar() {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <section id="visor-memorizar" className="tarjeta min-h-64 bg-white">
-          <div className="mb-5 flex flex-wrap gap-2">
-            <button className="btn-primary" onClick={reproducir} disabled={hablando}>▶ Escuchar</button>
-            <button className="btn-secundario" onClick={detener}>■ Detener</button>
-            <button className={`btn ${ocultar ? 'bg-cerezo-300 text-white' : 'btn-secundario'}`} onClick={() => setOcultar((v) => !v)}>
+          <div className="mb-4 flex flex-wrap gap-2">
+            <button className={`btn ${ocultar ? 'bg-cerezo-300 text-white' : 'btn-secundario'} !py-2`} onClick={() => setOcultar((v) => !v)}>
               {ocultar ? 'Mostrar palabras' : 'Ocultar palabras'}
             </button>
-            <button className={`btn ${editable ? 'bg-lavanda-500 text-white' : 'btn-secundario'}`} onClick={() => setEditable((v) => !v)}>
+            <button className={`btn ${editable ? 'bg-lavanda-500 text-white' : 'btn-secundario'} !py-2`} onClick={() => setEditable((v) => !v)}>
               {editable ? 'Editando keywords' : 'Editar keywords'}
             </button>
-            <button className="btn-secundario" onClick={() => void activarPantallaCompleta('visor-memorizar')}>⛶ Pantalla completa</button>
-            <button className="btn-secundario" onClick={() => void salirPantallaCompleta()}>Salir</button>
+            <button className="btn-secundario !py-2" onClick={() => void activarPantallaCompleta('visor-memorizar')}>⛶ Pantalla completa</button>
+            <button className="btn-secundario !py-2" onClick={() => void salirPantallaCompleta()}>Salir</button>
           </div>
 
           {texto ? (
-            <>
+            <div className="space-y-4">
               <VisorTexto texto={texto} indiceActivo={indice} palabras={palabras} ocultar={ocultar} editable={editable} onAlternar={alternar} variante="memorizar" />
-              <p className="mt-5 text-xs text-lavanda-500">
+              <p className="text-center text-xs text-lavanda-500">
                 {palabras.length} palabras clave · palabra {indice >= 0 ? indice + 1 : '—'} de {texto.trim().split(/\s+/).length}
               </p>
-            </>
+              <div className="sticky bottom-3 z-10 mx-auto flex w-full max-w-xl items-center justify-center gap-2 rounded-full border border-lavanda-100 bg-white/95 px-3 py-2 shadow-cute backdrop-blur">
+                <button className="btn-primary !rounded-full !px-4 !py-2" onClick={reproducir} disabled={hablando} aria-label="Reproducir">▶</button>
+                <button className="btn-secundario !rounded-full !px-4 !py-2" onClick={pausar} disabled={!hablando} aria-label="Pausar">⏸</button>
+                <button className="btn-secundario !rounded-full !px-4 !py-2" onClick={reanudar} aria-label="Reanudar">▶↺</button>
+                <button className="btn-secundario !rounded-full !px-4 !py-2" onClick={detener} aria-label="Detener">■</button>
+              </div>
+            </div>
           ) : (
             <p className="text-sm text-tinta/60">Selecciona un texto para comenzar.</p>
           )}

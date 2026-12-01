@@ -100,37 +100,81 @@ export function VisorTexto({
 
   if (variante === 'dictado') {
     const actualParrafo = parrafos.findIndex((p) => p.some((o) => indiceActivo >= o.inicio && indiceActivo <= o.fin));
-    const parrafoSeguro = indiceActivo < 0 ? 0 : (actualParrafo >= 0 ? actualParrafo : parrafos.length - 1);
-    const visibles = parrafos.slice(parrafoSeguro, parrafoSeguro + 1);
+    const parrafoSeguro = indiceActivo < 0 ? 0 : (actualParrafo >= 0 ? actualParrafo : Math.max(0, parrafos.length - 1));
+    const inicio = Math.max(0, parrafoSeguro - 1);
+    const visibles = parrafos.slice(inicio, parrafoSeguro + 1);
 
     return (
       <div className="visor-dictado">
         <div className="mb-4 flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-[0.2em] text-lavanda-400">
           <span>{indiceActivo >= 0 ? 'Escuchando' : 'Listo para dictar'}</span>
-          <span>
-            {parrafos.length ? `Parte ${Math.min(parrafoSeguro + 1, parrafos.length)} / ${parrafos.length}` : 'Sin texto'}
-          </span>
+          <span>{parrafos.length ? `Parte ${Math.min(parrafoSeguro + 1, parrafos.length)} / ${parrafos.length}` : 'Sin texto'}</span>
         </div>
         <div className="space-y-4 text-left text-base leading-8 text-tinta/85 sm:text-lg">
-          {visibles.map((parrafo, pi) => (
-            <p key={`${parrafoSeguro}-${pi}`} className="m-0">
-              {parrafo.flatMap((oracion) => oracion.tokens).map(({ token, indice: indiceToken }) => {
-                const esActiva = indiceToken === indiceActivo;
-                return (
-                  <span
-                    key={`${indiceToken}-${token.inicio}`}
-                    className={esActiva ? 'palabra-dictado-activa' : ''}
-                  >
-                    {token.texto}{' '}
-                  </span>
-                );
-              })}
-            </p>
-          ))}
+          {visibles.map((parrafo, pi) => {
+            const indiceParrafo = inicio + pi;
+            return (
+              <p key={`${indiceParrafo}-${pi}`} className="m-0">
+                {parrafo.flatMap((oracion) => oracion.tokens).map(({ token, indice: indiceToken }) => {
+                  const leido = indiceActivo >= 0 && indiceToken <= indiceActivo;
+                  return (
+                    <span
+                      key={`${indiceToken}-${token.inicio}`}
+                      className={leido ? 'palabra-dictado-leida' : ''}
+                    >
+                      {token.texto}{' '}
+                    </span>
+                  );
+                })}
+              </p>
+            );
+          })}
         </div>
       </div>
     );
   }
+
+  const renderPalabra = (token: Token, indice: number) => {
+    const esClave = claves.has(indice);
+    const esActiva = indice === indiceActivo;
+    const esPasada = indiceActivo >= 0 && indice < indiceActivo;
+    const esFutura = indiceActivo >= 0 && indice > indiceActivo;
+    const clases = [
+      'palabra-lyrics',
+      esClave ? 'palabra-clave' : '',
+      esActiva ? 'palabra-activa' : '',
+      esPasada ? 'palabra-pasada' : '',
+      esFutura ? 'palabra-futura' : '',
+      ocultar && esClave ? 'palabra-oculta' : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+
+    if (!editable) {
+      return (
+        <span
+          key={`${indice}-${token.inicio}`}
+          ref={esActiva ? (el) => { activoRef.current = el; } : undefined}
+          className={clases}
+        >
+          {token.texto}{' '}
+        </span>
+      );
+    }
+
+    return (
+      <button
+        key={`${indice}-${token.inicio}`}
+        ref={esActiva ? (el) => { activoRef.current = el; } : undefined}
+        type="button"
+        className={`${clases} hover:bg-lavanda-100/70`}
+        title={esClave ? 'Quitar de palabras clave' : 'Marcar como palabra clave'}
+        onClick={() => onAlternar?.(token.texto, indice)}
+      >
+        {token.texto}{' '}
+      </button>
+    );
+  };
 
   return (
     <div className="visor-lyrics">
@@ -145,48 +189,12 @@ export function VisorTexto({
         onTouchMove={pausarAutoScroll}
         onPointerDown={pausarAutoScroll}
       >
-        <div className="flex flex-wrap justify-center gap-x-1.5 gap-y-3 text-lg leading-relaxed sm:text-xl">
-          {tokens.map((token, indice) => {
-            const esClave = claves.has(indice);
-            const esActiva = indice === indiceActivo;
-            const esPasada = indiceActivo >= 0 && indice < indiceActivo;
-            const esFutura = indiceActivo >= 0 && indice > indiceActivo;
-            const clases = [
-              'palabra-lyrics',
-              esClave ? 'palabra-clave' : '',
-              esActiva ? 'palabra-activa' : '',
-              esPasada ? 'palabra-pasada' : '',
-              esFutura ? 'palabra-futura' : '',
-              ocultar && esClave ? 'palabra-oculta' : '',
-            ]
-              .filter(Boolean)
-              .join(' ');
-
-            if (!editable) {
-              return (
-                <span
-                  key={`${indice}-${token.inicio}`}
-                  ref={esActiva ? (el) => { activoRef.current = el; } : undefined}
-                  className={clases}
-                >
-                  {token.texto}
-                </span>
-              );
-            }
-
-            return (
-              <button
-                key={`${indice}-${token.inicio}`}
-                ref={esActiva ? (el) => { activoRef.current = el; } : undefined}
-                type="button"
-                className={`${clases} hover:bg-lavanda-100/70`}
-                title={esClave ? 'Quitar de palabras clave' : 'Marcar como palabra clave'}
-                onClick={() => onAlternar?.(token.texto, indice)}
-              >
-                {token.texto}
-              </button>
-            );
-          })}
+        <div className="mx-auto max-w-3xl space-y-8 text-center text-xl leading-loose sm:text-2xl sm:leading-[2.2]">
+          {parrafos.map((parrafo, pi) => (
+            <p key={`p-${pi}`} className="m-0">
+              {parrafo.flatMap((oracion) => oracion.tokens).map(({ token, indice }) => renderPalabra(token, indice))}
+            </p>
+          ))}
         </div>
       </div>
     </div>

@@ -93,40 +93,7 @@ export function Dictado() {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <section className="space-y-4">
-          <div className="tarjeta space-y-4">
-            <label className="block text-sm font-semibold">
-              Texto guardado (opcional)
-              <select className="input mt-1" value={documentoId} onChange={(evento) => void elegirDocumento(evento.target.value)}>
-                <option value="">— Escribir un texto nuevo —</option>
-                {documentos.map((documento) => (
-                  <option key={documento.id} value={documento.id}>{documento.titulo}</option>
-                ))}
-              </select>
-            </label>
-            <label className="block text-sm font-semibold">
-              Título
-              <input className="input mt-1" value={titulo} onChange={(e) => setTitulo(e.target.value)} maxLength={80} placeholder="Mi texto" />
-            </label>
-            <label className="block text-sm font-semibold">
-              Idioma del texto
-              <select className="input mt-1" value={idioma} onChange={(e) => setIdioma(e.target.value)}>
-                {IDIOMAS.map(([valor, nombre]) => <option key={valor} value={valor}>{nombre}</option>)}
-              </select>
-            </label>
-            <label className="block text-sm font-semibold">
-              Contenido
-              <textarea
-                className="input mt-1 min-h-52 resize-y"
-                value={texto}
-                onChange={(e) => setTexto(e.target.value)}
-                maxLength={20000}
-                placeholder="Pega aquí el texto que quieres escuchar…"
-              />
-            </label>
-            <p className="text-xs text-lavanda-500">{texto.trim() ? texto.trim().split(/\s+/).length : 0} palabras</p>
-          </div>
-
-          {texto && (
+          {texto ? (
             <div
               ref={visorRef}
               className={`tarjeta space-y-4 ${pantallaCompleta ? 'overflow-auto !rounded-none !border-0 bg-marfil p-6' : ''}`}
@@ -144,26 +111,53 @@ export function Dictado() {
                 </div>
               </div>
               <VisorTexto texto={texto} indiceActivo={indice} palabras={[]} variante="dictado" />
+              <p className="text-xs text-lavanda-500">{texto.trim() ? texto.trim().split(/\s+/).length : 0} palabras</p>
             </div>
+          ) : (
+            <div className="tarjeta text-sm text-tinta/60">Elige o pega un texto para comenzar.</div>
           )}
+
+          <details className="tarjeta">
+            <summary className="cursor-pointer font-bold text-lavanda-700">Editar / pegar texto</summary>
+            <div className="mt-4 space-y-4">
+              <label className="block text-sm font-semibold">
+                Título
+                <input className="input mt-1" value={titulo} onChange={(e) => setTitulo(e.target.value)} maxLength={80} placeholder="Mi texto" />
+              </label>
+              <label className="block text-sm font-semibold">
+                Idioma del texto
+                <select className="input mt-1" value={idioma} onChange={(e) => setIdioma(e.target.value)}>
+                  {IDIOMAS.map(([valor, nombre]) => <option key={valor} value={valor}>{nombre}</option>)}
+                </select>
+              </label>
+              <label className="block text-sm font-semibold">
+                Contenido
+                <textarea
+                  className="input mt-1 min-h-40 resize-y"
+                  value={texto}
+                  onChange={(e) => setTexto(e.target.value)}
+                  maxLength={20000}
+                  placeholder="Pega aquí el texto que quieres escuchar…"
+                />
+              </label>
+            </div>
+          </details>
         </section>
 
         <aside className="space-y-4">
           <div className="tarjeta space-y-3">
-            <h3 className="font-bold text-lavanda-700">Reproducción</h3>
-            <div className="flex flex-wrap gap-2">
-              <button className="btn-primary" onClick={reproducir} disabled={hablando}>▶ Reproducir</button>
-              <button className="btn-secundario" onClick={pausar} disabled={!hablando}>⏸ Pausar</button>
-              <button className="btn-secundario" onClick={reanudar}>▶ Reanudar</button>
-              <button className="btn-secundario" onClick={detener}>■ Detener</button>
-            </div>
+            <h3 className="font-bold text-lavanda-700">Texto a dictar</h3>
+            <select className="input" value={documentoId} onChange={(evento) => void elegirDocumento(evento.target.value)}>
+              <option value="">— Escribir un texto nuevo —</option>
+              {documentos.map((documento) => (
+                <option key={documento.id} value={documento.id}>{documento.titulo}</option>
+              ))}
+            </select>
+            {!documentos.length && <p className="text-xs text-tinta/60">Aún no tienes textos. <Link to="/documentos" className="enlace">Crea uno</Link>.</p>}
             <button className="btn-cerezo w-full" onClick={() => void guardarAjustes()}>Guardar ajustes</button>
             {aviso && <p className="text-sm text-cerezo-500">{aviso}</p>}
           </div>
           <ControlesVoz preferencias={preferencias} voces={voces} onChange={actualizar} />
-          <p className="rounded-xl bg-white/70 px-4 py-3 text-xs text-tinta/60">
-            En el módulo de <Link to="/memorizar" className="enlace">memorización</Link> puedes destacar palabras clave y ocultarlas.
-          </p>
         </aside>
       </div>
     </div>

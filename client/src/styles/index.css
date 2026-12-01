@@ -149,53 +149,56 @@ body {
   min-height: 10rem;
 }
 
-.palabra-dictado-activa {
+.palabra-dictado-leida {
   text-decoration: underline;
-  text-decoration-color: rgba(150, 130, 204, 0.7);
-  text-decoration-thickness: 0.18em;
-  text-underline-offset: 0.18em;
+  text-decoration-color: rgba(239, 167, 192, 0.45);
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.22em;
+  text-decoration-skip-ink: none;
 }
 
-/* Memorizar: estilo lyrics musical */
+/* Memorizar: teleprompter */
 .visor-lyrics {
-  @apply relative overflow-hidden rounded-[1.75rem] bg-gradient-to-b from-lavanda-50/40 via-white/90 to-cerezo-50/35 p-5;
+  @apply relative overflow-hidden rounded-[1.75rem] bg-gradient-to-b from-white/95 via-lavanda-50/25 to-white/90 p-5;
 }
 
 .visor-lyrics-pantalla {
-  @apply h-[22rem] overflow-y-auto overscroll-contain px-2 py-5 text-center sm:h-[24rem];
+  @apply h-[22rem] overflow-y-auto overscroll-contain px-4 py-8 text-center sm:h-[26rem] sm:px-8;
   scroll-behavior: smooth;
 }
 
 .palabra-lyrics {
-  @apply inline-block rounded-lg px-1 py-0.5 transition-all duration-300;
+  @apply inline-block rounded-lg px-1 py-1 transition-all duration-300;
 }
 
 .palabra-pasada {
-  color: #9682cc;
-  opacity: 0.55;
+  color: #8c7ac2;
+  opacity: 0.5;
 }
 
 .palabra-futura {
   color: #4e4376;
-  opacity: 0.82;
+  opacity: 0.9;
 }
 
 .palabra-clave {
   @apply font-extrabold text-lavanda-700;
-  font-size: 1.15em;
+  font-size: 1.22em;
 }
 
 .palabra-activa {
-  @apply font-extrabold text-cerezo-600;
-  text-shadow: 0 0 18px rgba(239, 167, 192, 0.45);
-  transform: scale(1.12);
-  animation: lyric-pulse 0.9s ease-in-out;
+  @apply font-extrabold;
+  color: #7f67be;
+  background: rgba(196, 181, 253, 0.35);
+  box-shadow: 0 0 0 4px rgba(196, 181, 253, 0.18);
+  transform: scale(1.08);
+  animation: lyric-pulse 0.7s ease-out;
 }
 
 @keyframes lyric-pulse {
-  0% { transform: scale(1); }
-  40% { transform: scale(1.16); }
-  100% { transform: scale(1.12); }
+  0% { transform: scale(1); background: rgba(196, 181, 253, 0.12); }
+  45% { transform: scale(1.12); background: rgba(196, 181, 253, 0.45); }
+  100% { transform: scale(1.08); background: rgba(196, 181, 253, 0.35); }
 }
 
 .palabra-oculta {

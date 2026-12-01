@@ -11,7 +11,6 @@ describe('barra de navegación', () => {
       'Práctica',
       'Mis textos',
       'Proyecto',
-      'Aprende Más',
       'Ayuda',
     ]);
   });
