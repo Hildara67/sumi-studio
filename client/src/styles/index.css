@@ -130,18 +130,46 @@ body {
   background: linear-gradient(135deg, #fdf1f6 10%, #f1b7ce 60%, #e8a0bc 100%);
 }
 
+.visor-karaoke {
+  @apply relative overflow-hidden rounded-[1.75rem] bg-gradient-to-b from-white/90 via-cerezo-50/30 to-lavanda-50/40 p-5;
+}
+
+.visor-karaoke-pantalla {
+  @apply max-h-[24rem] overflow-y-auto px-2 py-4 text-center;
+  scroll-behavior: smooth;
+}
+
 .palabra {
-  @apply rounded-lg px-1 py-0.5 transition-colors duration-150;
+  @apply inline-block rounded-xl px-1.5 py-1 transition-all duration-200;
 }
+
+.palabra-pasada {
+  color: #9682cc;
+  opacity: 0.72;
+}
+
+.palabra-futura {
+  color: #3a3450;
+  opacity: 0.88;
+}
+
 .palabra-clave {
-  @apply font-bold text-lavanda-700;
-  font-size: 1.18em;
+  @apply font-extrabold text-lavanda-700;
+  font-size: 1.12em;
 }
+
 .palabra-activa {
-  @apply bg-cerezo-200 text-tinta;
+  @apply font-extrabold text-white;
+  background: linear-gradient(135deg, #efa7c0, #9682cc);
+  box-shadow: 0 8px 24px -8px rgba(239, 167, 192, 0.85);
+  transform: scale(1.18);
+  padding-inline: 0.55rem;
 }
+
 .palabra-oculta {
   @apply rounded-md bg-lavanda-100 text-transparent select-none;
+  transform: none !important;
+  box-shadow: none !important;
 }
 .palabra-oculta::after {
   content: '____';

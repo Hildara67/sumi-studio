@@ -34,7 +34,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <span className="block font-display text-xl tracking-tight text-lavanda-700">
                 Sumi<span className="text-cerezo-500">Studio</span>
               </span>
-              <span className="block text-[0.65rem] font-bold tracking-[0.2em] text-lavanda-400">スタディ・スペース</span>
+              <span className="block text-[0.65rem] font-bold tracking-[0.2em] text-lavanda-400">tu espacio de estudio</span>
             </span>
           </Link>
 

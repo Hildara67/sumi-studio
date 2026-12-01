@@ -35,7 +35,7 @@ export function Home() {
           <Link to="/registro" className="btn-primary">🌷 Empezar a dictar</Link>
           <Link to="/metodos" className="btn-secundario">Ver métodos de estudio</Link>
         </div>
-        <p className="mt-6 text-sm font-bold text-lavanda-400">小さな一歩、毎日。 <span className="font-sans font-medium text-tinta/50">— Un pequeño paso cada día.</span></p>
+        <p className="mt-6 text-sm font-medium text-tinta/55">Un pequeño paso cada día.</p>
       </section>
 
       <section>
