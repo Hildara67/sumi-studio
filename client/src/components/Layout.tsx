@@ -102,7 +102,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <p className="font-display text-lg text-lavanda-700">
             Sumi<span className="text-cerezo-500">Studio</span> <span aria-hidden="true">🌸</span>
           </p>
-          <p className="mt-1 text-sm text-tinta/65">Un rinconcito cute para estudiar, escuchar y memorizar.</p>
+          <p className="mt-1 text-sm text-tinta/65">Un rinconcito para estudiar, escuchar y memorizar.</p>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
             <Link to="/contacto" className="enlace text-sm">Contacto</Link>
             <span aria-hidden="true" className="text-cerezo-300">✿</span>

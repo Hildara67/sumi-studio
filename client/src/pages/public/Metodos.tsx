@@ -22,7 +22,7 @@ const metodos = [
     porQueFunciona:
       'Obliga a tu cerebro a buscar la información, lo que fortalece las conexiones de memoria mucho más que solo reconocerla.',
     enSumi:
-      'Oculta palabras clave en Memorizar, completa los huecos en Dictado o responde el quiz en Práctica. En todos los casos intentas recordar antes de comprobar.',
+      'Oculta palabras clave en Memorizar o responde el quiz en Práctica. En ambos casos intentas recordar antes de comprobar.',
     consejo: 'Si te equivocas, no pasa nada: el error también enseña. Lo importante es intentar recordar primero.',
     ruta: '/memorizar',
     etiquetaRuta: 'Ir a Memorizar',
@@ -122,7 +122,7 @@ export function Metodos() {
                 <p className="mt-1 text-tinta/75">{metodo.enSumi}</p>
               </div>
               <div className="rounded-2xl bg-lavanda-50/70 px-4 py-3">
-                <p className="font-bold text-lavanda-600">Consejo cute</p>
+                <p className="font-bold text-lavanda-600">Consejito</p>
                 <p className="mt-1 text-tinta/75">{metodo.consejo}</p>
               </div>
             </div>
