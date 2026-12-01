@@ -6,65 +6,99 @@
   --lavanda: #7a6aaf;
   --lavanda-claro: #b9a9e0;
   --cerezo: #efa7c0;
-  --fondo: #fbfafe;
+  --fondo: #fffafc;
 }
 
 html { scroll-behavior: smooth; }
-body { @apply bg-fondo text-tinta font-sans antialiased; }
+body {
+  @apply text-tinta font-sans antialiased;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(248, 215, 227, 0.35), transparent 28%),
+    radial-gradient(circle at 90% 0%, rgba(220, 208, 243, 0.4), transparent 30%),
+    radial-gradient(circle at 50% 100%, rgba(251, 230, 239, 0.45), transparent 35%),
+    linear-gradient(180deg, #fffdfd 0%, #fbf8ff 55%, #fff7fb 100%);
+}
+
+::selection {
+  background: rgba(239, 167, 192, 0.35);
+  color: #4e4376;
+}
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition duration-200;
   }
-  .btn-primary { @apply btn bg-lavanda-500 text-white hover:bg-lavanda-600 shadow-suave; }
-  .btn-secundario { @apply btn border border-lavanda-200 bg-white/85 text-lavanda-600 hover:bg-lavanda-50; }
-  .btn-cerezo { @apply btn bg-cerezo-400 text-white hover:bg-cerezo-500 shadow-suave; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-lavanda-500 to-lavanda-400 text-white shadow-suave hover:from-lavanda-600 hover:to-lavanda-500;
+  }
+  .btn-secundario {
+    @apply btn border border-cerezo-200 bg-white/90 text-lavanda-600 shadow-sm hover:bg-cerezo-50 hover:border-cerezo-300;
+  }
+  .btn-cerezo {
+    @apply btn bg-gradient-to-r from-cerezo-400 to-cerezo-300 text-white shadow-cute hover:from-cerezo-500 hover:to-cerezo-400;
+  }
 
   /* Barra rosa translúcida y enlaces con estado activo tematizado. */
   .barra-rosa {
     background: linear-gradient(
       90deg,
-      rgba(248, 214, 227, 0.82),
-      rgba(255, 245, 249, 0.74) 55%,
-      rgba(239, 233, 250, 0.82)
+      rgba(255, 245, 249, 0.88),
+      rgba(255, 255, 255, 0.78) 45%,
+      rgba(247, 244, 253, 0.88)
     );
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 4px 24px -12px rgba(239, 167, 192, 0.45);
   }
   .enlace-barra {
-    @apply rounded-full px-3 py-1.5 font-semibold text-tinta/80 transition hover:bg-white/75 hover:text-cerezo-600;
+    @apply rounded-full px-3 py-1.5 font-bold text-tinta/75 transition hover:bg-cerezo-50 hover:text-cerezo-600;
   }
   .enlace-barra-activo {
-    @apply bg-white/85 text-lavanda-700 shadow-sm ring-1 ring-cerezo-200;
+    @apply bg-white text-lavanda-700 shadow-sm ring-1 ring-cerezo-200;
   }
 
   /* Tarjetas tematizadas: cerezo y lavanda, con brillo superior. */
   .tarjeta {
-    @apply relative rounded-2xl border border-cerezo-100 bg-white/85 p-5 shadow-suave backdrop-blur-sm transition duration-300;
-    background-image: linear-gradient(150deg, rgba(255, 255, 255, 0.94), rgba(251, 230, 239, 0.68));
+    @apply relative rounded-[1.75rem] border border-cerezo-100/80 bg-white/85 p-6 shadow-suave backdrop-blur-sm transition duration-300;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(255, 245, 249, 0.72));
   }
   .tarjeta::before {
     content: '';
-    @apply absolute inset-x-6 top-0 h-0.5 rounded-full bg-gradient-to-r from-cerezo-300 via-cerezo-200 to-lavanda-300;
+    @apply absolute inset-x-8 top-0 h-1 rounded-full bg-gradient-to-r from-cerezo-300 via-lavanda-200 to-cerezo-300 opacity-80;
   }
   .tarjeta:hover {
-    @apply -translate-y-0.5 border-cerezo-200 shadow-lg;
+    @apply -translate-y-1 border-cerezo-200 shadow-cute;
   }
   .tarjeta-lavanda {
-    @apply tarjeta border-lavanda-200;
-    background-image: linear-gradient(150deg, rgba(255, 255, 255, 0.94), rgba(239, 233, 250, 0.85));
+    @apply tarjeta border-lavanda-200/80;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(239, 233, 250, 0.8));
   }
   .tarjeta-cerezo {
-    @apply tarjeta border-cerezo-200;
-    background-image: linear-gradient(150deg, rgba(255, 255, 255, 0.94), rgba(251, 230, 239, 0.85));
+    @apply tarjeta border-cerezo-200/80;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(251, 230, 239, 0.82));
   }
 
   .input {
-    @apply w-full rounded-xl border border-lavanda-200 bg-white/95 px-3.5 py-2.5 text-sm outline-none placeholder:text-lavanda-300 focus:border-lavanda-400 focus:ring-2 focus:ring-lavanda-100;
+    @apply w-full rounded-2xl border border-lavanda-200 bg-white/95 px-4 py-3 text-sm outline-none placeholder:text-lavanda-300 transition focus:border-cerezo-300 focus:ring-4 focus:ring-cerezo-100;
   }
-  .etiqueta { @apply text-xs font-bold uppercase tracking-widest text-lavanda-500; }
-  .titulo { @apply text-3xl font-extrabold tracking-tight text-lavanda-700; }
-  .enlace { @apply font-semibold text-lavanda-600 underline decoration-cerezo-300 underline-offset-4 hover:text-cerezo-500; }
+  .etiqueta {
+    @apply inline-flex items-center gap-2 rounded-full bg-cerezo-50 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.2em] text-cerezo-500;
+  }
+  .titulo {
+    @apply font-display text-3xl font-normal tracking-tight text-lavanda-700 sm:text-4xl;
+  }
+  .enlace {
+    @apply font-bold text-lavanda-600 underline decoration-cerezo-300 decoration-wavy underline-offset-4 hover:text-cerezo-500;
+  }
+
+  .kawaii-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-cerezo-200 bg-white/80 px-3 py-1 text-xs font-bold text-lavanda-600 shadow-sm;
+  }
+  .panel-cute {
+    @apply rounded-[2rem] border border-cerezo-100 bg-white/70 p-6 shadow-suave backdrop-blur-sm;
+  }
 }
 
 /* Pétalos de cerezo en caída continua. --deriva define el vaivén horizontal. */
@@ -75,11 +109,16 @@ body { @apply bg-fondo text-tinta font-sans antialiased; }
   100% { transform: translate3d(var(--deriva, 50px), 112vh, 0) rotate(520deg); opacity: 0; }
 }
 
+@keyframes flotar-suave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
 .petalo {
   position: absolute;
   top: 0;
   border-radius: 75% 0 75% 0;
-  background: linear-gradient(135deg, #FFF5F9 10%, #EFA7C0 55%, #DE86A7 100%);
+  background: linear-gradient(135deg, #fff9fb 10%, #f7c7d9 55%, #efa7c0 100%);
   box-shadow: 0 2px 5px rgba(196, 107, 142, 0.18);
   animation-name: caer-petalo;
   animation-timing-function: linear;
@@ -88,7 +127,7 @@ body { @apply bg-fondo text-tinta font-sans antialiased; }
   will-change: transform, opacity;
 }
 .petalo:nth-child(even) {
-  background: linear-gradient(135deg, #FBE6EF 10%, #F1B7CE 60%, #EFA7C0 100%);
+  background: linear-gradient(135deg, #fdf1f6 10%, #f1b7ce 60%, #e8a0bc 100%);
 }
 
 .palabra {
@@ -109,7 +148,7 @@ body { @apply bg-fondo text-tinta font-sans antialiased; }
   color: var(--lavanda);
 }
 
-.rango { @apply h-2 w-full cursor-pointer accent-lavanda-500; }
+.rango { @apply h-2 w-full cursor-pointer accent-cerezo-400; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: .01ms !important; transition-duration: .01ms !important; }

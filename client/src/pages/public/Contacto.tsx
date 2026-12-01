@@ -5,12 +5,12 @@ import { CONTACTO } from '../../lib/contacto';
 export function Contacto() {
   return (
     <div className="space-y-10">
-      <div>
+      <div className="panel-cute">
         <p className="etiqueta">Contacto</p>
-        <h1 className="titulo">Hablemos de Sumi Studio</h1>
-        <p className="mt-3 max-w-3xl text-tinta/75">
+        <h1 className="titulo mt-3">Hablemos de Sumi Studio</h1>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-tinta/75">
           ¿Tienes una sugerencia, encontraste un error o quieres comentar el proyecto? Estos son los canales directos.
-          No hay formularios ni bases de datos de contacto: solo enlaces para escribir o abrir una incidencia.
+          No hay formularios ni bases de datos de contacto: solo enlaces para escribir o abrir una incidencia. 🌸
         </p>
       </div>
 

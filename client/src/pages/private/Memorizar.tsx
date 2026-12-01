@@ -68,13 +68,13 @@ export function Memorizar() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="etiqueta">Módulo 02</p>
-        <h1 className="titulo">{vista === 'tarjetas' ? 'Flashcards con repetición espaciada' : 'Memorización visual'}</h1>
-        <p className="mt-2 text-sm text-tinta/70">
+      <div className="panel-cute">
+        <p className="etiqueta">✦ Módulo 02</p>
+        <h1 className="titulo mt-3">{vista === 'tarjetas' ? 'Flashcards con repetición espaciada' : 'Memorización visual'}</h1>
+        <p className="mt-3 text-sm leading-relaxed text-tinta/75">
           {vista === 'tarjetas'
-            ? 'Repasa tarjetas generadas a partir de tus textos. El sistema programa cada repaso según tus aciertos.'
-            : 'Las palabras clave se muestran más grandes. Ocúltalas para recordarlas sin mirar.'}
+            ? 'Repasa tarjetas generadas a partir de tus textos. El sistema programa cada repaso según tus aciertos, como un pequeño recordatorio amable.'
+            : 'Las palabras clave se muestran más grandes. Ocúltalas para recordarlas sin mirar y dale un empujoncito a tu memoria.'}
         </p>
       </div>
 

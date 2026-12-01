@@ -5,11 +5,10 @@ interface Props {
   compacto?: boolean;
 }
 
-/** Compartir sin OAuth ni widgets de terceros: enlaces oficiales y portapapeles. */
+/** Compartir con el diálogo nativo del sistema cuando esté disponible. */
 export function BotonesCompartir({ compacto = false }: Props) {
   const [copiado, setCopiado] = useState(false);
   const url = typeof window === 'undefined' ? CONTACTO.sitio : window.location.href;
-  const texto = `${TEXTO_COMPARTIR.descripcion} ${url}`;
   const tamano = compacto ? '!px-3 !py-1.5 !text-xs' : '!px-4 !py-2 !text-sm';
 
   const copiar = async () => {
@@ -39,40 +38,8 @@ export function BotonesCompartir({ compacto = false }: Props) {
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <button type="button" onClick={() => void compartirNativo()} className={`btn-secundario ${tamano}`}>
-        Compartir
-      </button>
-      <a
-        className={`btn-secundario ${tamano}`}
-        href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(texto)}`}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Compartir en X"
-      >
-        X
-      </a>
-      <a
-        className={`btn-secundario ${tamano}`}
-        href={`https://wa.me/?text=${encodeURIComponent(texto)}`}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Compartir en WhatsApp"
-      >
-        WhatsApp
-      </a>
-      <a
-        className={`btn-secundario ${tamano}`}
-        href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Compartir en LinkedIn"
-      >
-        LinkedIn
-      </a>
-      <button type="button" onClick={() => void copiar()} className={`btn-secundario ${tamano}`}>
-        {copiado ? '✓ Copiado' : 'Copiar enlace'}
-      </button>
-    </div>
+    <button type="button" onClick={() => void compartirNativo()} className={`btn-secundario ${tamano}`}>
+      {copiado ? '✓ Enlace copiado' : '🌸 Compartir'}
+    </button>
   );
 }

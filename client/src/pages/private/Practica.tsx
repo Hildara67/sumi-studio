@@ -94,13 +94,13 @@ export function Practica() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="etiqueta">Módulo 03</p>
-        <h1 className="titulo">{vista === 'comprension' ? 'Práctica de comprensión' : 'Práctica de escritura'}</h1>
-        <p className="mt-2 text-sm text-tinta/70">
+      <div className="panel-cute">
+        <p className="etiqueta">✦ Módulo 03</p>
+        <h1 className="titulo mt-3">{vista === 'comprension' ? 'Práctica de comprensión' : 'Práctica de escritura'}</h1>
+        <p className="mt-3 text-sm leading-relaxed text-tinta/75">
           {vista === 'comprension'
-            ? 'Responde preguntas generadas a partir de tus textos para comprobar cuánto has entendido.'
-            : 'Escucha cada palabra y escríbela. La corrección es guiada: avanzamos cuando compruebas tu respuesta.'}
+            ? 'Responde preguntas generadas a partir de tus textos para comprobar cuánto has entendido. Cada intento te ayuda a aprender.'
+            : 'Escucha cada palabra y escríbela. La corrección es guiada: avanzamos cuando compruebas tu respuesta, sin prisas.'}
         </p>
       </div>
 

@@ -13,10 +13,12 @@ export function Preferencias() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <div>
+      <div className="panel-cute">
         <p className="etiqueta">Configuración</p>
-        <h1 className="titulo">Preferencias</h1>
-        <p className="mt-2 text-sm text-tinta/70">Estos ajustes se guardan en tu cuenta y se cargan al entrar.</p>
+        <h1 className="titulo mt-3">Preferencias de voz</h1>
+        <p className="mt-3 text-sm leading-relaxed text-tinta/75">
+          Ajusta cómo quieres escuchar tus textos. Estos cambios se guardan en tu cuenta y te acompañan en cada sesión.
+        </p>
       </div>
 
       <DiagnosticoVoz soportado={soportado} conVoz={conVoz} cantidad={voces.length} />

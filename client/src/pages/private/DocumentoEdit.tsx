@@ -50,10 +50,10 @@ export function DocumentoEdit() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <div>
+      <div className="panel-cute">
         <p className="etiqueta">Biblioteca</p>
-        <h1 className="titulo">Editar texto</h1>
-        <p className="mt-2 text-sm text-tinta/70">Los cambios se reflejan en dictado, memorización y práctica.</p>
+        <h1 className="titulo mt-3">Editar texto</h1>
+        <p className="mt-3 text-sm leading-relaxed text-tinta/75">Los cambios se reflejan en dictado, memorización y práctica.</p>
       </div>
       <form onSubmit={guardar} className="tarjeta space-y-4">
         <label className="block text-sm font-semibold">

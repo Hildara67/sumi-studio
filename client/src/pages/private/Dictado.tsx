@@ -60,14 +60,14 @@ export function Dictado() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="panel-cute flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="etiqueta">Módulo 01</p>
-          <h1 className="titulo">Dictado</h1>
-          <p className="mt-2 text-sm text-tinta/70">
+          <p className="etiqueta">✦ Módulo 01</p>
+          <h1 className="titulo mt-3">Dictado</h1>
+          <p className="mt-3 text-sm leading-relaxed text-tinta/75">
             {modo === 'huecos'
               ? 'Escucha el texto y completa las palabras que faltan. Ajusta el porcentaje de huecos a tu nivel.'
-              : 'Pega un texto, ajusta la voz y escúchalo a tu ritmo.'}
+              : 'Pega un texto, ajusta la voz y escúchalo a tu ritmo. Un lugar tranquilo para aprender escuchando.'}
           </p>
         </div>
         <Link to="/documentos" className="btn-secundario">Ir a mis textos</Link>

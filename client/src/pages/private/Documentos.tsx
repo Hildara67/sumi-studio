@@ -53,10 +53,12 @@ export function Documentos() {
 
   return (
     <div className="space-y-8">
-      <div>
+      <div className="panel-cute">
         <p className="etiqueta">Biblioteca</p>
-        <h1 className="titulo">Mis textos</h1>
-        <p className="mt-2 text-sm text-tinta/70">Crea, edita y elimina los textos que alimentan los tres módulos.</p>
+        <h1 className="titulo mt-3">Mis textos</h1>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-tinta/75">
+          Tu rinconcito de lectura. Crea, edita y organiza los textos que usarás en Dictado, Memorizar y Práctica.
+        </p>
       </div>
 
       <section className="tarjeta-lavanda flex flex-wrap items-center justify-between gap-4">
@@ -116,19 +118,23 @@ export function Documentos() {
           <div className="grid gap-4 md:grid-cols-2">
             {respuesta.items.map((documento) => (
               <article key={documento.id} className="tarjeta-cerezo">
-                <h3 className="font-bold text-lavanda-700">{documento.titulo}</h3>
-                <p className="mt-1 text-xs uppercase tracking-wide text-cerezo-500">{documento.idioma}</p>
+                <h3 className="font-display text-lg text-lavanda-700">{documento.titulo}</h3>
+                <p className="mt-1 text-xs font-bold uppercase tracking-wide text-cerezo-500">{documento.idioma}</p>
                 <p className="mt-2 line-clamp-3 text-sm text-tinta/70">{documento.contenido}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <button className="btn-secundario !py-1.5" onClick={() => navigate(`/documentos/${documento.id}`)}>Editar</button>
                   <Link to="/app" className="btn-secundario !py-1.5">Dictar</Link>
-                  <button className="btn !bg-cerezo-100 !py-1.5 !text-cerezo-600" onClick={() => void borrar(documento)}>Eliminar</button>
+                  <button className="btn !bg-cerezo-100 !py-1.5 !text-cerezo-600 hover:!bg-cerezo-200" onClick={() => void borrar(documento)}>Eliminar</button>
                 </div>
               </article>
             ))}
           </div>
         ) : (
-          <p className="tarjeta text-sm text-tinta/60">No hay textos todavía. Crea el primero arriba.</p>
+          <div className="tarjeta text-center">
+            <p className="text-3xl" aria-hidden="true">🌱</p>
+            <p className="mt-2 font-display text-lg text-lavanda-700">Tu biblioteca está esperando</p>
+            <p className="mt-1 text-sm text-tinta/60">Crea tu primer texto arriba y empieza a estudiar a tu ritmo.</p>
+          </div>
         )}
 
         <div className="mt-6 flex items-center gap-3">

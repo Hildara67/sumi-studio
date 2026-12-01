@@ -27,10 +27,16 @@ export default {
         fondo: '#FBFAFE',
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"M PLUS Rounded 1c"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Mochiy Pop One"', '"M PLUS Rounded 1c"', 'sans-serif'],
       },
       boxShadow: {
         suave: '0 10px 30px -12px rgba(122, 106, 175, 0.35)',
+        cute: '0 12px 28px -10px rgba(239, 167, 192, 0.45)',
+        glow: '0 0 0 4px rgba(248, 215, 227, 0.45)',
+      },
+      borderRadius: {
+        cute: '1.5rem',
       },
     },
   },
