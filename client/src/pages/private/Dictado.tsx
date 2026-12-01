@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ControlesVoz } from '../../components/ControlesVoz';
 import { DiagnosticoVoz } from '../../components/DiagnosticoVoz';
@@ -26,6 +26,26 @@ export function Dictado() {
   const [texto, setTexto] = useState('');
   const [idioma, setIdioma] = useState('es');
   const [aviso, setAviso] = useState('');
+  const [pantallaCompleta, setPantallaCompleta] = useState(false);
+  const visorRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const alCambiar = () => setPantallaCompleta(document.fullscreenElement === visorRef.current);
+    document.addEventListener('fullscreenchange', alCambiar);
+    return () => document.removeEventListener('fullscreenchange', alCambiar);
+  }, []);
+
+  const alternarPantallaCompleta = async () => {
+    try {
+      if (document.fullscreenElement === visorRef.current) {
+        await document.exitFullscreen();
+      } else {
+        await visorRef.current?.requestFullscreen();
+      }
+    } catch {
+      setAviso('No se pudo activar la pantalla completa en este navegador.');
+    }
+  };
 
   const elegirDocumento = async (id: string) => {
     setDocumentoId(id);
@@ -107,14 +127,20 @@ export function Dictado() {
           </div>
 
           {texto && (
-            <div className="tarjeta space-y-4">
-              <div className="sticky top-20 z-10 -mx-1 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white/90 px-3 py-2 shadow-sm backdrop-blur">
+            <div
+              ref={visorRef}
+              className={`tarjeta space-y-4 ${pantallaCompleta ? 'overflow-auto !rounded-none !border-0 bg-marfil p-6' : ''}`}
+            >
+              <div className={`${pantallaCompleta ? 'top-0' : 'top-20'} sticky z-10 -mx-1 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white/90 px-3 py-2 shadow-sm backdrop-blur`}>
                 <h2 className="font-bold text-lavanda-600">Texto en curso</h2>
                 <div className="flex flex-wrap gap-2">
                   <button className="btn-primary !px-3 !py-1.5 text-sm" onClick={reproducir} disabled={hablando}>▶</button>
                   <button className="btn-secundario !px-3 !py-1.5 text-sm" onClick={pausar} disabled={!hablando}>⏸</button>
                   <button className="btn-secundario !px-3 !py-1.5 text-sm" onClick={reanudar}>▶↺</button>
                   <button className="btn-secundario !px-3 !py-1.5 text-sm" onClick={detener}>■</button>
+                  <button className="btn-secundario !px-3 !py-1.5 text-sm" onClick={() => void alternarPantallaCompleta()} title="Pantalla completa">
+                    {pantallaCompleta ? 'Salir' : '⛶ Pantalla grande'}
+                  </button>
                 </div>
               </div>
               <VisorTexto texto={texto} indiceActivo={indice} palabras={[]} variante="dictado" />

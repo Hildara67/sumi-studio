@@ -143,41 +143,17 @@ body {
   @apply inline-block rounded-xl px-1.5 py-1 transition-all duration-200;
 }
 
-/* Dictado: ventana de 3 oraciones */
+/* Dictado: vista sencilla por párrafos */
 .visor-dictado {
-  @apply relative overflow-hidden rounded-[1.75rem] bg-gradient-to-b from-white/95 via-lavanda-50/30 to-cerezo-50/20 px-6 py-8;
-  min-height: 14rem;
-}
-
-.oracion-dictado {
-  @apply mx-auto max-w-3xl text-center text-lg leading-relaxed transition-all duration-500 sm:text-xl;
-}
-
-.oracion-activa {
-  color: #3a3450;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.oracion-cercana {
-  color: #635494;
-  opacity: 0.55;
-  transform: scale(0.98);
-}
-
-.oracion-lejana {
-  opacity: 0;
-  height: 0;
-  margin: 0;
-  overflow: hidden;
-  transform: translateY(8px);
+  @apply rounded-2xl bg-white/70 px-5 py-5;
+  min-height: 10rem;
 }
 
 .palabra-dictado-activa {
-  @apply font-bold text-lavanda-700;
-  background: linear-gradient(180deg, transparent 45%, rgba(239, 167, 192, 0.45) 45%);
-  border-radius: 0.4rem;
-  padding-inline: 0.2rem;
+  text-decoration: underline;
+  text-decoration-color: rgba(150, 130, 204, 0.7);
+  text-decoration-thickness: 0.18em;
+  text-underline-offset: 0.18em;
 }
 
 /* Memorizar: estilo lyrics musical */
