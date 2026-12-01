@@ -79,11 +79,24 @@ export function VisorTexto({
     return grupos;
   }, [texto, tokens, oraciones]);
   const activoRef = useRef<HTMLElement | null>(null);
+  const contenedorRef = useRef<HTMLDivElement | null>(null);
+  const pausaAutoScrollHastaRef = useRef(0);
 
   useEffect(() => {
     if (indiceActivo < 0 || variante === 'dictado') return;
-    activoRef.current?.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' });
+    if (Date.now() < pausaAutoScrollHastaRef.current) return;
+    const contenedor = contenedorRef.current;
+    const activo = activoRef.current;
+    if (!contenedor || !activo) return;
+    const c = contenedor.getBoundingClientRect();
+    const a = activo.getBoundingClientRect();
+    const fuera = a.top < c.top + 40 || a.bottom > c.bottom - 40;
+    if (fuera) activo.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' });
   }, [indiceActivo, variante]);
+
+  const pausarAutoScroll = () => {
+    pausaAutoScrollHastaRef.current = Date.now() + 4000;
+  };
 
   if (variante === 'dictado') {
     const actualParrafo = parrafos.findIndex((p) => p.some((o) => indiceActivo >= o.inicio && indiceActivo <= o.fin));
@@ -125,7 +138,13 @@ export function VisorTexto({
         <span>{indiceActivo >= 0 ? '♪ Reproduciendo' : '✿ Texto listo'}</span>
         <span>{indiceActivo >= 0 ? `${indiceActivo + 1} / ${tokens.length}` : `${tokens.length} palabras`}</span>
       </div>
-      <div className="visor-lyrics-pantalla">
+      <div
+        ref={contenedorRef}
+        className="visor-lyrics-pantalla"
+        onWheel={pausarAutoScroll}
+        onTouchMove={pausarAutoScroll}
+        onPointerDown={pausarAutoScroll}
+      >
         <div className="flex flex-wrap justify-center gap-x-1.5 gap-y-3 text-lg leading-relaxed sm:text-xl">
           {tokens.map((token, indice) => {
             const esClave = claves.has(indice);

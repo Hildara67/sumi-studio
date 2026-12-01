@@ -162,7 +162,7 @@ body {
 }
 
 .visor-lyrics-pantalla {
-  @apply max-h-[26rem] overflow-y-auto px-2 py-5 text-center;
+  @apply h-[22rem] overflow-y-auto overscroll-contain px-2 py-5 text-center sm:h-[24rem];
   scroll-behavior: smooth;
 }
 
