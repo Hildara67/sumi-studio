@@ -141,7 +141,7 @@ export function Dictado() {
                   detener={detener}
                 />
               ) : (
-                <VisorTexto texto={texto} indiceActivo={indice} palabras={[]} />
+                <VisorTexto texto={texto} indiceActivo={indice} palabras={[]} variante="dictado" />
               )}
             </div>
           )}

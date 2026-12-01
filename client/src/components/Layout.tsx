@@ -30,11 +30,8 @@ export function Layout({ children }: { children: ReactNode }) {
               <span className="absolute -inset-1 rounded-full bg-cerezo-100/70 blur-sm transition group-hover:bg-cerezo-200/80" aria-hidden="true" />
               <Logo className="relative h-11 w-11 shrink-0 drop-shadow-sm transition duration-300 group-hover:rotate-[-6deg] group-hover:scale-105" />
             </span>
-            <span className="leading-none">
-              <span className="block font-display text-xl tracking-tight text-lavanda-700">
-                Sumi<span className="text-cerezo-500">Studio</span>
-              </span>
-              <span className="block text-[0.65rem] font-bold tracking-[0.2em] text-lavanda-400">tu espacio de estudio</span>
+            <span className="font-display text-xl tracking-tight text-lavanda-700">
+              Sumi<span className="text-cerezo-500">Studio</span>
             </span>
           </Link>
 

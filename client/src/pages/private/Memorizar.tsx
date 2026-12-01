@@ -118,7 +118,7 @@ export function Memorizar() {
 
           {texto ? (
             <>
-              <VisorTexto texto={texto} indiceActivo={indice} palabras={palabras} ocultar={ocultar} editable={editable} onAlternar={alternar} />
+              <VisorTexto texto={texto} indiceActivo={indice} palabras={palabras} ocultar={ocultar} editable={editable} onAlternar={alternar} variante="memorizar" />
               <p className="mt-5 text-xs text-lavanda-500">
                 {palabras.length} palabras clave · palabra {indice >= 0 ? indice + 1 : '—'} de {texto.trim().split(/\s+/).length}
               </p>
