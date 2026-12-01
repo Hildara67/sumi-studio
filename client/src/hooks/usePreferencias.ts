@@ -8,6 +8,7 @@ export const PREFERENCIAS_INICIALES: Preferencias = {
   volumen: 1,
   voz: '',
   idioma: 'es',
+  pausaPalabras: 0,
 };
 
 export function usePreferencias() {

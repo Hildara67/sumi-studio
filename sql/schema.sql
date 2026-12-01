@@ -88,8 +88,15 @@ CREATE TABLE IF NOT EXISTS preferencias (
   tono real NOT NULL DEFAULT 1 CHECK (tono BETWEEN 0 AND 2),
   volumen real NOT NULL DEFAULT 1 CHECK (volumen BETWEEN 0 AND 1),
   voz text NOT NULL DEFAULT '',
-  idioma varchar(20) NOT NULL DEFAULT 'es'
+  idioma varchar(20) NOT NULL DEFAULT 'es',
+  pausa_palabras real NOT NULL DEFAULT 0 CHECK (pausa_palabras BETWEEN 0 AND 3)
 );
+
+ALTER TABLE preferencias ADD COLUMN IF NOT EXISTS pausa_palabras real NOT NULL DEFAULT 0;
+DO $$ BEGIN
+  ALTER TABLE preferencias ADD CONSTRAINT preferencias_pausa_palabras_check CHECK (pausa_palabras BETWEEN 0 AND 3);
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
 
 CREATE TABLE IF NOT EXISTS palabras_clave (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

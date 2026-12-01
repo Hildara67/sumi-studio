@@ -26,6 +26,7 @@ export interface Preferencias {
   volumen: number;
   voz: string;
   idioma: string;
+  pausaPalabras: number;
 }
 
 export interface RespuestaDocumentos {
